@@ -5,17 +5,18 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>LTO Student Permit Practice Test</title>
 <style>
-:root{--bg:#f3f6fb;--card:#fff;--ink:#172033;--muted:#667085;--blue:#155eef;--line:#e4e7ec;--green:#12b76a;--red:#f04438}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);font:16px/1.5 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;color:var(--ink)}
-header{background:#102a56;color:white;padding:24px 16px}header .wrap,main{max-width:900px;margin:auto}h1{font-size:clamp(1.45rem,4vw,2rem);margin:0 0 6px}header p{margin:0;color:#d7e4ff}
-main{padding:20px 14px 48px}.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px;margin:0 0 16px;box-shadow:0 4px 18px #1018280a}
-.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.stat{background:#f8fafc;border-radius:12px;padding:12px;text-align:center}.stat strong{display:block;font-size:1.35rem}.muted{color:var(--muted);font-size:.9rem}
-button{border:0;border-radius:10px;padding:12px 16px;font-weight:650;cursor:pointer;font-size:.95rem;background:var(--blue);color:white}button.secondary{background:#eef4ff;color:#1849a9}button.ghost{background:#f2f4f7;color:#344054}button:disabled{opacity:.45;cursor:not-allowed}
-.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}.topline{display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap}.pill{padding:6px 10px;border-radius:999px;background:#eef4ff;color:#1849a9;font-size:.85rem;font-weight:700}
-.progress{height:9px;background:#eaecf0;border-radius:20px;overflow:hidden;margin:14px 0}.progress div{height:100%;background:var(--blue);width:0;transition:width .2s}
-.option{display:flex;gap:12px;align-items:flex-start;padding:13px;border:1px solid var(--line);border-radius:12px;margin:10px 0;cursor:pointer}.option:hover{border-color:#84adff;background:#f8faff}.option input{margin-top:5px;accent-color:var(--blue)}.option.selected{border-color:var(--blue);background:#eff4ff}
-.option.correct{border-color:var(--green);background:#ecfdf3}.option.wrong{border-color:var(--red);background:#fef3f2}
-#questionText{font-size:1.16rem;font-weight:700;margin:16px 0}.explain{padding:12px;background:#f8fafc;border-radius:10px;margin-top:12px;font-size:.94rem}
+ :root{color-scheme:light;--bg:#f3f6fb;--card:#fff;--ink:#172033;--muted:#667085;--blue:#155eef;--line:#e4e7ec;--green:#087443;--red:#b42318;--soft:#f8fafc;--soft-blue:#eef4ff;--soft-blue-ink:#1849a9;--soft-green:#ecfdf3;--soft-red:#fef3f2;--shadow:0 4px 18px #1018280a}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#080d18;--card:#111b2e;--ink:#f4f7ff;--muted:#c0cbe0;--blue:#8ab4ff;--line:#40506b;--green:#5ee0a0;--red:#ff8178;--soft:#1a2942;--soft-blue:#1d355d;--soft-blue-ink:#d8e7ff;--soft-green:#123d31;--soft-red:#482321;--shadow:0 4px 20px #0008}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);font:16px/1.5 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;color:var(--ink);transition:background .2s,color .2s}
+header{background:#102a56;color:white;padding:18px 16px}header .header-row{display:flex;align-items:center;justify-content:space-between;gap:12px}header .theme-btn{background:#fff;color:#102a56;white-space:nowrap}header .wrap,main{max-width:900px;margin:auto}h1{font-size:clamp(1.45rem,4vw,2rem);margin:0 0 6px}header p{margin:0;color:#d7e4ff}
+main{padding:20px 14px 48px}.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px;margin:0 0 16px;box-shadow:var(--shadow)}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.stat{background:var(--soft);border-radius:12px;padding:12px;text-align:center}.stat strong{display:block;font-size:1.35rem}.muted{color:var(--muted);font-size:.9rem}
+button{border:0;border-radius:10px;padding:12px 16px;font-weight:650;cursor:pointer;font-size:.95rem;background:var(--blue);color:white}button.secondary{background:var(--soft-blue);color:var(--soft-blue-ink)}button.ghost{background:var(--soft);color:var(--ink)}button:disabled{opacity:.45;cursor:not-allowed}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}.topline{display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap}.pill{padding:6px 10px;border-radius:999px;background:var(--soft-blue);color:var(--soft-blue-ink);font-size:.85rem;font-weight:700}
+.progress{height:9px;background:var(--line);border-radius:20px;overflow:hidden;margin:14px 0}.progress div{height:100%;background:var(--blue);width:0;transition:width .2s}
+.option{display:flex;gap:12px;align-items:flex-start;padding:13px;border:1px solid var(--line);border-radius:12px;margin:10px 0;cursor:pointer}.option:hover{border-color:var(--blue);background:var(--soft)}.option input{margin-top:5px;accent-color:var(--blue)}.option.selected{border-color:var(--blue);background:var(--soft-blue)}
+.option.correct{border-color:var(--green);background:var(--soft-green)}.option.wrong{border-color:var(--red);background:var(--soft-red)}
+#questionText{font-size:1.16rem;font-weight:700;margin:16px 0}.explain{padding:12px;background:var(--soft);border-radius:10px;margin-top:12px;font-size:.94rem}
 .hidden{display:none!important}.result{font-size:2.3rem;font-weight:800}.good{color:var(--green)}.bad{color:var(--red)}
 .history-item{display:flex;justify-content:space-between;gap:10px;padding:10px 0;border-bottom:1px solid var(--line)}.review-q{padding:14px 0;border-bottom:1px solid var(--line)}.review-q:last-child{border:0}
 footer{text-align:center;color:var(--muted);font-size:.82rem;padding:16px}
@@ -23,17 +24,21 @@ footer{text-align:center;color:var(--muted);font-size:.82rem;padding:16px}
 </style>
 </head>
 <body>
-<header><div class="wrap"><h1>LTO Student Permit Practice Test</h1><p>Philippines • 50 multiple-choice questions • Practice mode</p></div></header>
+<header><div class="wrap"><div class="header-row"><div><h1>LTO Student Permit Practice Test</h1><p>Philippines • Randomized multiple-choice practice</p></div><button id="themeToggle" class="theme-btn" type="button" aria-label="Toggle page theme">Dark mode</button></div></div></header>
 <main>
 <section id="home" class="card">
- <div class="topline"><h2 style="margin:0">Ready to practice?</h2><span class="pill">50 Questions</span></div>
+ <div class="topline"><h2 style="margin:0">Ready to practice?</h2><span class="pill">Up to 100 Questions</span></div>
  <p>This reviewer covers Philippine traffic rules, road signs, right-of-way, defensive driving, vehicle safety, and student-driver responsibilities.</p>
  <div class="stats">
   <div class="stat"><strong id="bestScore">—</strong><span class="muted">Best score</span></div>
   <div class="stat"><strong id="attempts">0</strong><span class="muted">Attempts</span></div>
-  <div class="stat"><strong>40/50</strong><span class="muted">Practice pass mark</span></div>
+  <div class="stat"><strong>80%</strong><span class="muted">Practice pass mark</span></div>
  </div>
- <p class="muted">Questions and answer choices are shuffled each attempt. Your scores are saved on this device/browser only.</p>
+ <div class="settings-row" style="display:flex;gap:12px;align-items:end;flex-wrap:wrap;margin-top:16px">
+  <label for="itemCount" style="font-weight:650">Number of questions (1–100)<br><input id="itemCount" type="number" min="1" max="100" value="100" inputmode="numeric" style="margin-top:6px;padding:11px 12px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);font:inherit;width:150px"></label>
+  <span class="muted">Choose any number from 1 to 100 before starting.</span>
+ </div>
+ <p class="muted">Questions and answer choices are shuffled each attempt. The pass mark is 80% of the selected question count. Your scores are saved on this device/browser only.</p>
  <div class="actions"><button id="startBtn">Start new quiz</button><button class="secondary" id="historyBtn">View score history</button></div>
 </section>
 
@@ -122,20 +127,77 @@ const BANK = [
 ["Emergencies","If your vehicle breaks down on the road, you should:",["Leave it in a traffic lane without warning","Move it to a safe place if possible, use hazard lights, and warn approaching traffic","Stand behind it in the lane","Turn off all lights at night"],1,"Protect yourself and other road users. Move out of traffic if possible and make the stopped vehicle visible."],
 ["Emergencies","If you are involved in a road crash, your first priority should be to:",["Argue about who is at fault","Stop safely, check for injuries, and call for emergency assistance when needed","Leave immediately","Move injured people without assessing danger in every case"],1,"Secure the scene as safely as possible, check for injuries, and contact emergency services. Do not create further danger."],
 ["Road courtesy","What should you do when approaching a road work zone?",["Maintain speed because workers expect it","Slow down, obey temporary signs, and watch for workers","Ignore cones if no workers are visible","Overtake through the closed lane"],1,"Road work zones have changing hazards. Follow temporary signs, flaggers, and lane restrictions."],
-["Road courtesy","When should you use your horn?",["To express anger","When reasonably necessary to warn others of danger","Continuously in traffic","To force pedestrians to move faster"],1,"Use the horn sparingly as a warning when necessary, not to express frustration or pressure others."]
+["Road courtesy","When should you use your horn?",["To express anger","When reasonably necessary to warn others of danger","Continuously in traffic","To force pedestrians to move faster"],1,"Use the horn sparingly as a warning when necessary, not to express frustration or pressure others."],
+["Traffic signs","A red-bordered circle with a diagonal slash over a symbol usually means:",["The action shown is prohibited", "The action is recommended", "The road is one-way", "A service is available"],0,"A red circle and diagonal slash generally prohibit the action shown."],
+["Traffic signs","A sign showing a truck descending a steep slope warns of:",["A truck parking area", "A steep downgrade ahead", "A truck-only road", "A weigh station"],1,"Control speed and select an appropriate gear before descending."],
+["Traffic signs","A winding-road warning sign tells you to expect:",["A series of curves", "A dead end", "A roundabout only", "A divided highway"],0,"Slow down and remain in your lane through the curves."],
+["Traffic signs","A sign showing a vehicle with skid marks warns of:",["Slippery road", "Uneven bridge", "Falling rocks", "Loose gravel parking"],0,"The road may be slippery, especially when wet."],
+["Traffic signs","A road-narrows sign means:",["The roadway becomes narrower ahead", "The road becomes wider", "Two-way traffic ends", "No overtaking zone ends"],0,"Reduce speed and prepare to share the available space."],
+["Traffic signs","A circular-arrow warning sign indicates:",["Roundabout ahead", "No U-turn", "One-way street", "Sharp turn only"],0,"Slow down and follow roundabout signs and lane markings."],
+["Traffic signs","At a railway-crossing warning sign, you should:",["Accelerate to cross quickly", "Slow down and obey crossing controls", "Stop on the tracks to check", "Overtake before the crossing"],1,"Obey gates and signals; never stop on railway tracks."],
+["Traffic signs","A red circle around a horn symbol means:",["Use horn continuously", "No blowing of horn", "Horn repair shop ahead", "Emergency vehicles only"],1,"Observe posted restrictions on horn use."],
+["Pavement markings","A double solid centerline generally means:",["Passing across the lines is prohibited", "Passing is allowed both ways", "The road is closed", "Vehicles must stop"],0,"Do not cross double solid lines to overtake."],
+["Pavement markings","A stop line tells a driver to:",["Stop before the line when required", "Stop with wheels over the line", "Park on the line", "Stop only if another vehicle is present"],0,"Stop before the line to keep the crossing and intersection clear."],
+["Pavement markings","A painted directional arrow in a lane indicates:",["The movement permitted or required from that lane", "The maximum speed", "A parking space", "A pedestrian route"],0,"Choose the correct lane before reaching the intersection."],
+["Pavement markings","A hatched or chevron-marked area should generally be:",["Kept clear unless directed otherwise", "Used as a passing lane", "Used for parking", "Used as a loading bay"],0,"These markings channel traffic and separate movements."],
+["Intersections","If traffic is backed up beyond an intersection, you should:",["Enter and wait in the middle", "Wait until there is room to clear it", "Block the pedestrian crossing", "Use the opposing lane"],1,"Do not enter an intersection unless you can clear it."],
+["Intersections","When an authorized traffic enforcer directs you to stop but the light is green, you must:",["Obey the enforcer's direction", "Follow the green light only", "Ask the vehicle behind", "Proceed slowly"],0,"Follow lawful directions of an authorized traffic enforcer."],
+["Intersections","At a railway crossing with flashing red lights, you must:",["Stop and wait until safe", "Drive around the barrier", "Cross if no train is visible", "Follow the vehicle ahead"],0,"Never go around a lowered barrier or cross while a train may approach."],
+["Right of way","A driver entering a highway from a private driveway must:",["Yield to traffic and pedestrians on the highway", "Expect highway traffic to stop", "Sound the horn and enter", "Enter because the driveway is on the right"],0,"Entering traffic must yield to road users already on the highway."],
+["Right of way","An ambulance approaches with siren and warning lights. You should:",["Safely give way and clear its path", "Race it to the next intersection", "Stop in the middle of the road", "Follow closely behind"],0,"Yield promptly without creating another hazard."],
+["Right of way","A pedestrian is crossing at a crosswalk. You should:",["Yield and stop when necessary", "Honk and continue", "Pass in front", "Drive onto the sidewalk"],0,"Give pedestrians using a crossing sufficient time and space."],
+["Overtaking","A vehicle ahead signals that it is turning left. Passing on the right may be allowed when:",["There is sufficient space and it is safe and lawful", "You use the shoulder", "You cross a pedestrian lane", "You do it at a blind curve"],0,"RA 4136 provides limited circumstances for passing on the right, including a vehicle turning left."],
+["Overtaking","A driver being overtaken should:",["Not increase speed and give way when appropriate", "Accelerate to prevent passing", "Move suddenly into the overtaking lane", "Brake sharply"],0,"RA 4136 says not to increase speed until completely passed."],
+["Overtaking","You approach a railway grade crossing. Is overtaking generally permitted? ",["No, overtaking is restricted at railway crossings", "Yes, if you honk", "Yes, if the vehicle is slow", "Only at night"],0,"RA 4136 restricts overtaking at railway grade crossings, subject to specified exceptions."],
+["Speed and space","Under RA 4136, the listed maximum speed for passenger cars and motorcycles on the described open country road is:",["80 km/h", "50 km/h", "40 km/h", "30 km/h"],0,"Section 35 lists 80 km/h for passenger cars and motorcycles on qualifying open country roads; lower posted limits and prudent speed still apply."],
+["Speed and space","Under RA 4136, the listed maximum speed for trucks and buses on the described open country road is:",["50 km/h", "80 km/h", "60 km/h", "40 km/h"],0,"Section 35 lists 50 km/h for motor trucks and buses on qualifying open country roads."],
+["Speed and space","Under RA 4136, the listed maximum speed for passenger cars and motorcycles on designated through streets or boulevards clear of traffic and blind corners is:",["40 km/h", "80 km/h", "50 km/h", "30 km/h"],0,"Section 35 lists 40 km/h for passenger cars and motorcycles on these described roads."],
+["Speed and space","Even when the posted speed limit is high, you must:",["Drive at a careful and prudent speed for conditions", "Always drive at the maximum", "Match the fastest vehicle", "Ignore rain and visibility"],0,"RA 4136 requires prudent speed and stopping within the assured clear distance ahead."],
+["Defensive driving","How should you check a blind spot before changing lanes? ",["Check mirrors and make a shoulder check when safe", "Rely only on the rear-view mirror", "Turn without signaling", "Assume motorcycles stay behind"],0,"Mirrors do not show every area around a vehicle."],
+["Defensive driving","If another driver behaves aggressively, the safest response is to:",["Avoid confrontation, keep distance, and let the driver pass", "Compete with the driver", "Block the vehicle", "Make insulting gestures"],0,"Do not escalate road conflict; prioritize space and safety."],
+["Defensive driving","When following a motorcycle, you should:",["Allow extra space", "Follow closely", "Drive beside it in the same lane", "Use high beams continuously"],0,"Motorcycles are vulnerable and may stop or maneuver differently."],
+["Defensive driving","Oncoming high beams dazzle you at night. You should:",["Look toward the right edge of your lane and reduce speed if needed", "Look directly at the headlights", "Keep your high beams on", "Close your eyes"],0,"Avoid staring into glare and maintain lane position."],
+["Defensive driving","When driving through floodwater of uncertain depth or current, you should:",["Avoid entering and find another route", "Drive fast to create a wave", "Follow a bus through", "Stop in the deepest section"],0,"Floodwater can hide hazards and sweep vehicles away."],
+["Pre-driving checks","What tire pressure should you use? ",["The vehicle manufacturer's recommended pressure", "The maximum printed on the tire in every case", "Any pressure that looks firm", "The pressure of another vehicle"],0,"Use the recommended pressure in the owner's manual or door placard."],
+["Pre-driving checks","Why adjust the seat and mirrors before moving? ",["To reach controls comfortably and improve visibility", "To make the vehicle look better", "To reduce engine temperature", "To avoid wearing a seat belt"],0,"A proper position improves control and visibility."],
+["Pre-driving checks","What is the purpose of dashboard warning lights? ",["To alert the driver to vehicle conditions needing attention", "To decorate the panel", "To show radio stations", "To indicate the road speed limit"],0,"Warning lights communicate system status or faults; consult the owner's manual."],
+["Vehicle safety","If the engine temperature warning indicates overheating, you should:",["Stop safely and let the engine cool; do not open a hot radiator cap", "Continue at high speed", "Pour cold water on the hot engine", "Ignore the warning"],0,"Overheating can damage the engine; a hot radiator system is pressurized."],
+["Vehicle safety","ABS is designed to help:",["Reduce wheel lock-up and help maintain steering control", "Guarantee the shortest stop in all conditions", "Make seat belts unnecessary", "Increase engine power"],0,"ABS helps prevent wheel lock-up during hard braking; it does not replace safe following distance."],
+["Vehicle safety","If the oil-pressure warning light comes on, you should:",["Stop safely and switch off the engine as soon as practical", "Continue until the next service", "Rev the engine", "Add water to the fuel tank"],0,"Low oil pressure can quickly damage an engine."],
+["Vehicle safety","Why must cargo be secured? ",["To prevent it shifting, falling, or affecting vehicle control", "To make the vehicle heavier", "To block the rear window", "To allow overloading"],0,"Unsecured cargo can injure people or destabilize the vehicle."],
+["Laws and responsibility","Which law is the Anti-Distracted Driving Act? ",["RA 10913", "RA 10054", "RA 8750", "RA 4136"],0,"RA 10913 restricts covered uses of mobile communication and electronic devices while driving."],
+["Laws and responsibility","Which law is the Anti-Drunk and Drugged Driving Act of 2013? ",["RA 10586", "RA 11229", "RA 8749", "RA 8794"],0,"RA 10586 penalizes driving under the influence of alcohol and dangerous drugs."],
+["Laws and responsibility","Which law is the Motorcycle Helmet Act? ",["RA 10054", "RA 8750", "RA 10913", "RA 11229"],0,"RA 10054 requires standard protective motorcycle helmets for drivers and back riders."],
+["Laws and responsibility","Which law is the Seat Belts Use Act of 1999? ",["RA 8750", "RA 10586", "RA 10666", "RA 10916"],0,"RA 8750 is the Seat Belts Use Act of 1999."],
+["Laws and responsibility","Which law is the Child Safety in Motor Vehicles Act? ",["RA 11229", "RA 10054", "RA 4136", "RA 10913"],0,"RA 11229 requires appropriate child restraint systems in covered vehicles, subject to its provisions."],
+["Laws and responsibility","Which law is the Children's Safety on Motorcycle Act? ",["RA 10666", "RA 11229", "RA 8750", "RA 8749"],0,"RA 10666 addresses safety of children riding as motorcycle passengers on public roads."],
+["Laws and responsibility","Which law is the Philippine Clean Air Act of 1999? ",["RA 8749", "RA 8794", "RA 10916", "RA 10586"],0,"RA 8749 addresses air pollution and air quality."],
+["Laws and responsibility","Which law is the Road Speed Limiter Act of 2016? ",["RA 10916", "RA 10913", "RA 10054", "RA 11235"],0,"RA 10916 provides for speed limiters in covered vehicles."],
+["Laws and responsibility","What does RA 11235 primarily address? ",["Motorcycle Crime Prevention", "Seat belt use", "Air pollution", "Child restraints in cars"],0,"RA 11235 is the Motorcycle Crime Prevention Act of 2019."],
+["Laws and responsibility","Which agency handles driver licensing and motor vehicle registration? ",["Land Transportation Office (LTO)", "LTFRB", "Department of Tourism", "Philippine Statistics Authority"],0,"The LTO administers driver licensing and motor vehicle registration."],
+["Laws and responsibility","Which agency regulates public land transportation franchises and services? ",["LTFRB", "LTO", "Department of Education", "Bureau of Internal Revenue"],0,"The LTFRB regulates public land transportation services and franchises."],
+["Laws and responsibility","What is the minimum age for a Filipino citizen applying for a Student-Driver's Permit? ",["16 years old", "15 years old", "17 years old", "18 years old"],0,"LTO lists Filipino citizens aged 16 and above as eligible, subject to other requirements."],
+["Laws and responsibility","How long is a Student-Driver's Permit valid from issuance? ",["One year", "Six months", "Three years", "Five years"],0,"LTO rules state a student permit is valid for one year from issuance."]
 ];
+BANK.splice(100); // Keep the practice bank at exactly 100 questions.
 
-let questions=[], answers=[], current=0, seconds=50*60, timerId=null, submitted=false, lastResult=null;
+let questions=[], answers=[], current=0, seconds=100*60, timerId=null, submitted=false, lastResult=null;
+const THEME_STORE="ltoStudentPermitTheme_v1";
 const $=id=>document.getElementById(id);
 const shuffle=a=>{let x=[...a];for(let i=x.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[x[i],x[j]]=[x[j],x[i]]}return x};
 const STORE='ltoStudentPermitPracticeHistory_v1';
 function getHistory(){try{return JSON.parse(localStorage.getItem(STORE)||'[]')}catch(e){return []}}
 function saveHistory(h){localStorage.setItem(STORE,JSON.stringify(h))}
+function applyTheme(theme){document.documentElement.dataset.theme=theme;$('themeToggle').textContent=theme==='dark'?'Light mode':'Dark mode';$('themeToggle').setAttribute('aria-pressed',theme==='dark'?'true':'false');try{localStorage.setItem(THEME_STORE,theme)}catch(e){}}
+function initTheme(){let saved='light';try{saved=localStorage.getItem(THEME_STORE)||'light'}catch(e){}applyTheme(saved==='dark'?'dark':'light')}
 function show(id){['home','quiz','result','review','history'].forEach(x=>$(x).classList.toggle('hidden',x!==id))}
-function refreshHome(){let h=getHistory();$('attempts').textContent=h.length;$('bestScore').textContent=h.length?Math.max(...h.map(x=>x.score))+'/50':'—'}
+function refreshHome(){let h=getHistory();$('attempts').textContent=h.length;$('bestScore').textContent=h.length?Math.max(...h.map(x=>x.percent))+'%':'—'}
 function startQuiz(){
- clearInterval(timerId); questions=shuffle(BANK).map(q=>{let opts=q[2].map((label,i)=>({label,correct:i===q[3]}));return {topic:q[0],text:q[1],options:shuffle(opts),explanation:q[4]};});
- answers=Array(questions.length).fill(null);current=0;seconds=50*60;submitted=false;lastResult=null;show('quiz');render();updateTimer();
+ clearInterval(timerId);
+ let requested=Number($('itemCount').value);
+ if(!Number.isInteger(requested)||requested<1||requested>100){alert('Please choose a whole number from 1 to 100.');$('itemCount').focus();return}
+ questions=shuffle(BANK).slice(0,requested).map(q=>{let opts=q[2].map((label,i)=>({label,correct:i===q[3]}));return {topic:q[0],text:q[1],options:shuffle(opts),explanation:q[4]};});
+ answers=Array(questions.length).fill(null);current=0;seconds=questions.length*60;submitted=false;lastResult=null;show('quiz');render();updateTimer();
  timerId=setInterval(()=>{seconds--;updateTimer();if(seconds<=0)submitQuiz(true)},1000);
 }
 function updateTimer(){let m=Math.floor(seconds/60),s=seconds%60;$('timer').textContent=`${m}:${String(s).padStart(2,'0')}`;if(seconds<=300)$('timer').style.background='#fef3f2'}
@@ -146,12 +208,12 @@ function render(){
 }
 function escapeHTML(s){return s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 function checkAnswer(){let a=answers[current],q=questions[current];if(a===null){$('feedback').textContent='Choose an answer first.';$('feedback').classList.remove('hidden');return}let ok=q.options[a].correct;$('feedback').innerHTML=`<b>${ok?'Good choice.':'Not quite.'}</b> ${escapeHTML(q.explanation)}`;$('feedback').classList.remove('hidden')}
-function submitQuiz(auto=false){if(submitted)return;submitted=true;clearInterval(timerId);let correct=0;questions.forEach((q,i)=>{if(answers[i]!==null&&q.options[answers[i]].correct)correct++});let result={date:new Date().toISOString(),score:correct,total:questions.length,percent:Math.round(correct/questions.length*100),passed:correct>=40};let h=getHistory();h.unshift(result);saveHistory(h.slice(0,50));lastResult=result;
- $('scoreText').textContent=`${correct} / ${questions.length}`;$('scoreText').className='result '+(correct>=40?'good':'bad');$('resultMessage').textContent=(auto?'Time is up. ':'')+(correct>=40?'Practice pass mark reached. Keep reviewing to strengthen your knowledge.':'Practice pass mark not reached. Review the explanations and try another randomized quiz.');$('correctCount').textContent=correct;$('wrongCount').textContent=questions.length-correct;$('percent').textContent=result.percent+'%';show('result');refreshHome()}
+function submitQuiz(auto=false){if(submitted)return;submitted=true;clearInterval(timerId);let correct=0;questions.forEach((q,i)=>{if(answers[i]!==null&&q.options[answers[i]].correct)correct++});let passScore=Math.ceil(questions.length*0.8);let result={date:new Date().toISOString(),score:correct,total:questions.length,percent:Math.round(correct/questions.length*100),passScore,passed:correct>=passScore};let h=getHistory();h.unshift(result);saveHistory(h.slice(0,50));lastResult=result;
+ $('scoreText').textContent=`${correct} / ${questions.length}`;$('scoreText').className='result '+(result.passed?'good':'bad');$('resultMessage').textContent=(auto?'Time is up. ':'')+(correct>=result.passScore?`Practice pass mark reached (${result.passScore}/${questions.length}). Keep reviewing to strengthen your knowledge.`:`Practice pass mark not reached. You needed ${result.passScore}/${questions.length}. Review the explanations and try another randomized quiz.`);$('correctCount').textContent=correct;$('wrongCount').textContent=questions.length-correct;$('percent').textContent=result.percent+'%';show('result');refreshHome()}
 function showReview(){let out='';questions.forEach((q,i)=>{let selected=answers[i],correct=q.options.findIndex(o=>o.correct);out+=`<div class="review-q"><b>${i+1}. ${escapeHTML(q.text)}</b><p class="${selected===correct?'good':'bad'}">Your answer: ${selected===null?'Not answered':escapeHTML(q.options[selected].label)}</p><p class="good">Correct answer: ${escapeHTML(q.options[correct].label)}</p><p class="muted">${escapeHTML(q.explanation)}</p></div>`});$('reviewList').innerHTML=out;show('review')}
 function showHistory(){let h=getHistory();$('historyList').innerHTML=h.length?h.map((x,i)=>`<div class="history-item"><span>${new Date(x.date).toLocaleString()}</span><b>${x.score}/${x.total} (${x.percent}%) ${x.passed?'PASS':'REVIEW'}</b></div>`).join(''):'<p class="muted">No saved attempts yet.</p>';show('history')}
-$('startBtn').onclick=startQuiz;$('againBtn').onclick=startQuiz;$('nextBtn').onclick=()=>{if(current<49){current++;render()}};$('prevBtn').onclick=()=>{if(current>0){current--;render()}};$('checkBtn').onclick=checkAnswer;$('finishBtn').onclick=()=>submitQuiz(false);$('reviewBtn').onclick=showReview;$('backResultBtn').onclick=()=>show('result');$('homeBtn').onclick=()=>{show('home');refreshHome()};$('historyBtn').onclick=showHistory;$('closeHistoryBtn').onclick=()=>{show('home');refreshHome()};$('clearHistoryBtn').onclick=()=>{if(confirm('Delete all saved quiz scores from this browser?')){saveHistory([]);showHistory();refreshHome()}};
-refreshHome();
+$('startBtn').onclick=startQuiz;$('againBtn').onclick=startQuiz;$('nextBtn').onclick=()=>{if(current<questions.length-1){current++;render()}};$('prevBtn').onclick=()=>{if(current>0){current--;render()}};$('checkBtn').onclick=checkAnswer;$('finishBtn').onclick=()=>submitQuiz(false);$('reviewBtn').onclick=showReview;$('backResultBtn').onclick=()=>show('result');$('homeBtn').onclick=()=>{show('home');refreshHome()};$('historyBtn').onclick=showHistory;$('closeHistoryBtn').onclick=()=>{show('home');refreshHome()};$('themeToggle').onclick=()=>applyTheme(document.documentElement.dataset.theme==='dark'?'light':'dark');$('clearHistoryBtn').onclick=()=>{if(confirm('Delete all saved quiz scores from this browser?')){saveHistory([]);showHistory();refreshHome()}};
+initTheme();refreshHome();
 </script>
 </body>
 </html>
