@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LTO Student Permit Practice Test</title>
+<style>
+:root{--bg:#f3f6fb;--card:#fff;--ink:#172033;--muted:#667085;--blue:#155eef;--line:#e4e7ec;--green:#12b76a;--red:#f04438}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);font:16px/1.5 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;color:var(--ink)}
+header{background:#102a56;color:white;padding:24px 16px}header .wrap,main{max-width:900px;margin:auto}h1{font-size:clamp(1.45rem,4vw,2rem);margin:0 0 6px}header p{margin:0;color:#d7e4ff}
+main{padding:20px 14px 48px}.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px;margin:0 0 16px;box-shadow:0 4px 18px #1018280a}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.stat{background:#f8fafc;border-radius:12px;padding:12px;text-align:center}.stat strong{display:block;font-size:1.35rem}.muted{color:var(--muted);font-size:.9rem}
+button{border:0;border-radius:10px;padding:12px 16px;font-weight:650;cursor:pointer;font-size:.95rem;background:var(--blue);color:white}button.secondary{background:#eef4ff;color:#1849a9}button.ghost{background:#f2f4f7;color:#344054}button:disabled{opacity:.45;cursor:not-allowed}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}.topline{display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap}.pill{padding:6px 10px;border-radius:999px;background:#eef4ff;color:#1849a9;font-size:.85rem;font-weight:700}
+.progress{height:9px;background:#eaecf0;border-radius:20px;overflow:hidden;margin:14px 0}.progress div{height:100%;background:var(--blue);width:0;transition:width .2s}
+.option{display:flex;gap:12px;align-items:flex-start;padding:13px;border:1px solid var(--line);border-radius:12px;margin:10px 0;cursor:pointer}.option:hover{border-color:#84adff;background:#f8faff}.option input{margin-top:5px;accent-color:var(--blue)}.option.selected{border-color:var(--blue);background:#eff4ff}
+.option.correct{border-color:var(--green);background:#ecfdf3}.option.wrong{border-color:var(--red);background:#fef3f2}
+#questionText{font-size:1.16rem;font-weight:700;margin:16px 0}.explain{padding:12px;background:#f8fafc;border-radius:10px;margin-top:12px;font-size:.94rem}
+.hidden{display:none!important}.result{font-size:2.3rem;font-weight:800}.good{color:var(--green)}.bad{color:var(--red)}
+.history-item{display:flex;justify-content:space-between;gap:10px;padding:10px 0;border-bottom:1px solid var(--line)}.review-q{padding:14px 0;border-bottom:1px solid var(--line)}.review-q:last-child{border:0}
+footer{text-align:center;color:var(--muted);font-size:.82rem;padding:16px}
+@media(max-width:520px){.card{padding:16px}.stats{gap:6px}.stat{padding:9px 4px}.stat strong{font-size:1.1rem}button{flex:1}}
+</style>
+</head>
+<body>
+<header><div class="wrap"><h1>LTO Student Permit Practice Test</h1><p>Philippines • 50 multiple-choice questions • Practice mode</p></div></header>
+<main>
+<section id="home" class="card">
+ <div class="topline"><h2 style="margin:0">Ready to practice?</h2><span class="pill">50 Questions</span></div>
+ <p>This reviewer covers Philippine traffic rules, road signs, right-of-way, defensive driving, vehicle safety, and student-driver responsibilities.</p>
+ <div class="stats">
+  <div class="stat"><strong id="bestScore">—</strong><span class="muted">Best score</span></div>
+  <div class="stat"><strong id="attempts">0</strong><span class="muted">Attempts</span></div>
+  <div class="stat"><strong>40/50</strong><span class="muted">Practice pass mark</span></div>
+ </div>
+ <p class="muted">Questions and answer choices are shuffled each attempt. Your scores are saved on this device/browser only.</p>
+ <div class="actions"><button id="startBtn">Start new quiz</button><button class="secondary" id="historyBtn">View score history</button></div>
+</section>
+
+<section id="quiz" class="card hidden">
+ <div class="topline"><span class="pill" id="qCounter">Question 1 of 50</span><span class="pill" id="timer">50:00</span></div>
+ <div class="progress"><div id="progressBar"></div></div>
+ <div class="muted" id="topic"></div>
+ <div id="questionText"></div>
+ <div id="options"></div>
+ <div id="feedback" class="explain hidden"></div>
+ <div class="actions">
+  <button class="ghost" id="prevBtn">Previous</button>
+  <button class="secondary" id="checkBtn">Check answer</button>
+  <button id="nextBtn">Next question</button>
+  <button class="secondary hidden" id="finishBtn">Submit quiz</button>
+ </div>
+ <p class="muted">You can move between questions. Your selected answers remain until you submit.</p>
+</section>
+
+<section id="result" class="card hidden">
+ <h2>Quiz result</h2><div class="result" id="scoreText"></div><p id="resultMessage"></p>
+ <div class="stats">
+  <div class="stat"><strong id="correctCount">0</strong><span class="muted">Correct</span></div>
+  <div class="stat"><strong id="wrongCount">0</strong><span class="muted">Incorrect</span></div>
+  <div class="stat"><strong id="percent">0%</strong><span class="muted">Percentage</span></div>
+ </div>
+ <div class="actions"><button id="reviewBtn" class="secondary">Review answers</button><button id="againBtn">Take another randomized quiz</button><button id="homeBtn" class="ghost">Home</button></div>
+</section>
+
+<section id="review" class="card hidden"><div class="topline"><h2 style="margin:0">Answer review</h2><button id="backResultBtn" class="ghost">Back to result</button></div><div id="reviewList"></div></section>
+
+<section id="history" class="card hidden"><div class="topline"><h2 style="margin:0">Saved score history</h2><button id="closeHistoryBtn" class="ghost">Close</button></div><div id="historyList"></div><div class="actions"><button id="clearHistoryBtn" class="ghost">Clear saved history</button></div><p class="muted">Clearing history permanently removes saved attempts from this browser.</p></section>
+<footer>Independent study reviewer. Always follow current traffic laws, road signs, and LTO instructions.</footer>
+</main>
+<script>
+const BANK = [
+["Road signs","What does a red octagonal sign mean? ",["Yield","Stop","No entry","Give way to oncoming traffic"],1,"A red octagon is the standard STOP sign. Come to a complete stop and proceed only when safe."],
+["Road signs","A triangular sign with a red border generally indicates:",["A warning or hazard ahead","A required action","A destination or route","A parking area"],0,"Triangular red-bordered signs are commonly warning signs that alert drivers to hazards or road conditions."],
+["Road signs","What should you do when you see a GIVE WAY sign?",["Speed up to merge first","Stop for five minutes","Slow down and yield to traffic with priority","Continue without checking"],2,"Give way means reduce speed and allow traffic with priority to pass; stop if necessary."],
+["Road signs","A circular sign with a red border and a number '50' usually means:",["Minimum speed is 50 km/h","Maximum speed is 50 km/h","Road is 50 km long","Recommended speed is 50 km/h"],1,"A red-bordered speed-limit sign states the maximum permitted speed, subject to conditions and other rules."],
+["Road signs","What does a NO ENTRY sign tell a driver?",["Entry is prohibited from that direction","Parking is prohibited","The road is one-way toward you","Pedestrians only"],0,"NO ENTRY prohibits vehicles from entering from the direction facing the sign."],
+["Road signs","A sign showing a person walking on a marked crossing warns of:",["A school bus stop only","A pedestrian crossing","A bicycle lane","A no-walking zone"],1,"The sign alerts drivers to a pedestrian crossing. Slow down and be ready to stop."],
+["Road signs","A sign showing two children walking usually warns of:",["Children or school zone ahead","Playground parking","Pedestrians prohibited","A bus terminal"],0,"It warns that children may cross or be near the roadway. Reduce speed and watch carefully."],
+["Road signs","What does a 'NO U-TURN' sign mean?",["U-turns allowed only at night","U-turns are prohibited","U-turns are required","Turning left is prohibited"],1,"Do not make a U-turn where the sign prohibits it."],
+["Road signs","A blue circular traffic sign generally gives:",["A warning","A prohibition","A mandatory instruction","A tourist attraction name"],2,"Blue circular signs commonly indicate mandatory actions, such as keeping left or following a direction."],
+["Road signs","A broken white lane line generally means:",["Lane changing may be allowed when safe","Never cross the line","Traffic moves in opposite directions","The road is closed"],0,"A broken white line separates lanes moving in the same direction; change lanes only when legal and safe."],
+["Traffic signals","What should you do at a steady red traffic light?",["Proceed if no vehicle is coming","Stop before the stop line or crosswalk","Slow down and continue","Sound your horn then proceed"],1,"A steady red light requires a stop before the stop line or pedestrian crossing."],
+["Traffic signals","A steady yellow traffic light means:",["Speed up before it turns red","Stop if you can do so safely; prepare for red","The road is closed","Pedestrians must stop only"],1,"Yellow warns that the signal is changing to red. Stop if it is safe to do so."],
+["Traffic signals","A green traffic light means:",["Proceed only if the intersection is clear and safe","You have absolute right-of-way","Speed up without checking","Pedestrians must always wait"],0,"Green permits movement, but you must still yield when required and ensure the intersection is clear."],
+["Traffic signals","At an intersection with a traffic enforcer directing traffic, you should obey:",["The traffic light only","The enforcer's lawful directions","The vehicle behind you","The road markings only"],1,"Follow the directions of an authorized traffic enforcer, even if they differ from the signal."],
+["Right of way","At an uncontrolled intersection, two vehicles arrive at the same time. In general, which vehicle should yield?",["The vehicle on the right","The vehicle on the left should yield to the vehicle on the right","The larger vehicle always goes first","The faster vehicle goes first"],1,"As a general rule at an uncontrolled intersection, yield to the vehicle approaching from the right. Exercise caution and follow signs."],
+["Right of way","When approaching a pedestrian crossing with people crossing, you must:",["Honk and pass","Stop or yield to allow pedestrians to cross","Drive around them","Accelerate through the crossing"],1,"Drivers must give way to pedestrians using a pedestrian crossing."],
+["Right of way","When an emergency vehicle approaches with siren and flashing lights, you should:",["Race ahead of it","Give way and move safely to clear its path","Follow closely behind it","Stop immediately in the middle of the intersection"],1,"Yield promptly and safely. Do not block its route or create another hazard."],
+["Right of way","When entering a main road from a driveway or private road, you should:",["Assume priority","Yield to traffic and pedestrians on the road","Enter quickly without looking","Use hazard lights and proceed"],1,"Traffic entering from a private road or driveway must yield to road users already on the roadway."],
+["Right of way","When making a left turn at an intersection, you should generally:",["Turn immediately","Yield to oncoming traffic and pedestrians when required","Expect oncoming traffic to stop","Turn from any lane"],1,"A left-turning driver must yield to oncoming traffic and pedestrians when required by the situation and signals."],
+["Overtaking","Before overtaking another vehicle, you should:",["Check mirrors and blind spots, signal, and ensure the road ahead is clear","Sound the horn continuously and move out","Follow very closely first","Overtake on any side"],0,"Overtake only where permitted and when visibility, space, and traffic conditions make it safe."],
+["Overtaking","Where should you generally overtake on a two-way road in the Philippines?",["On the right","On the left, when permitted and safe","On either side at any time","On the shoulder"],1,"Overtaking is generally done on the left, subject to legal exceptions and safe road conditions."],
+["Overtaking","You should NOT overtake:",["On a clear straight road where permitted","When approaching a blind curve or hill crest","When the road ahead is visible and clear","When the vehicle ahead signals you to pass and it is safe"],1,"Do not overtake where sight distance is inadequate, such as near blind curves or hill crests."],
+["Overtaking","What does a solid centerline on your side generally indicate?",["Overtaking across it is prohibited","Overtaking is always permitted","The road is one-way","You must stop"],0,"A solid line on your side generally prohibits crossing it to overtake. Follow the specific road markings and signs."],
+["Lane discipline","When changing lanes, you should:",["Signal, check mirrors and blind spots, then move when safe","Signal after moving","Move first because you have signaled","Rely only on your side mirror"],0,"Signal your intention, check mirrors and blind spots, and change lanes only when there is a safe gap."],
+["Lane discipline","What is a vehicle's blind spot?",["An area not visible through the mirrors","The area directly in front of the hood","The illuminated area of headlights","The road shoulder"],0,"Blind spots are areas around the vehicle that cannot be seen adequately through mirrors; check by looking over your shoulder as appropriate."],
+["Speed and space","What is the safest speed to travel in heavy rain?",["The posted maximum speed","A speed appropriate to visibility, traction, and traffic","The same speed as dry weather","The speed of the vehicle behind you"],1,"Reduce speed according to road and weather conditions. The posted limit is not always a safe target."],
+["Speed and space","Why should you maintain a safe following distance?",["To prevent other vehicles from entering","To allow time and space to react and stop","To save fuel only","To encourage faster traffic"],1,"A safe gap gives you time to respond if the vehicle ahead brakes or encounters a hazard."],
+["Speed and space","What is defensive driving?",["Driving aggressively to avoid delays","Anticipating hazards and taking steps to prevent crashes","Assuming other drivers will always obey rules","Driving below 10 km/h at all times"],1,"Defensive driving means staying alert, anticipating mistakes or hazards, and choosing safe actions."],
+["Speed and space","If a vehicle behind you is following too closely, you should:",["Brake suddenly to warn the driver","Increase the gap ahead and allow it to pass when safe","Speed far above the limit","Block the passing lane"],1,"Avoid sudden braking. Increase your space ahead and let the tailgater pass when safe."],
+["Speed and space","When driving at night, you should use high-beam headlights:",["At all times, including when following closely","When appropriate on dark roads, dimming for oncoming or nearby vehicles","Only in well-lit city streets","Instead of tail lights"],1,"Use high beams only when they will not dazzle other road users; dim them for oncoming traffic and when following another vehicle."],
+["Parking","Before opening your vehicle door beside traffic, you should:",["Open it quickly","Check for approaching vehicles, cyclists, and pedestrians","Ask passengers to open all doors","Leave the engine running"],1,"Check mirrors and the surrounding area before opening a door to avoid hitting passing road users."],
+["Parking","Parking is prohibited:",["Where signs or markings prohibit it","In a designated parking space","In a permitted parking area","Where allowed by local rules"],0,"Always obey no-parking signs, pavement markings, and applicable local restrictions."],
+["Parking","When parking uphill beside a curb, the front wheels should generally be turned:",["Toward the curb","Away from the curb","Straight ahead in every case","Toward the center of the road"],1,"When facing uphill with a curb, turn the wheels away from the curb so the vehicle rolls toward the curb if it moves."],
+["Parking","When parking downhill beside a curb, the front wheels should generally be turned:",["Away from the curb","Toward the curb","Straight ahead","Toward the traffic lane"],1,"When facing downhill with a curb, turn the wheels toward the curb so the curb can help stop the vehicle."],
+["Parking","Before leaving a parked vehicle, you should:",["Leave it in neutral without a brake","Secure it with the parking brake and select the appropriate gear or park mode","Leave the key in the ignition","Keep the engine running"],1,"Secure the vehicle with the parking brake and the correct transmission setting; switch off and lock it as appropriate."],
+["Vehicle safety","What should you check before starting a trip?",["Tires, lights, brakes, mirrors, and visible leaks","Only the radio","Only the fuel gauge","The paint condition"],0,"A pre-driving inspection helps identify safety problems before the vehicle moves."],
+["Vehicle safety","What is the purpose of a seat belt?",["To improve fuel economy","To reduce the risk of injury in a crash","To make the vehicle faster","To replace airbags"],1,"Seat belts help restrain occupants and reduce the risk of serious injury during a collision."],
+["Vehicle safety","Under the Philippine seat belt law, who must wear seat belts in covered vehicles?",["Only the driver","The driver and covered front-seat passengers","Only passengers under 12","Only passengers on expressways"],1,"RA 8750 requires the driver and front-seat passengers of covered private and public motor vehicles to use seat belts."],
+["Vehicle safety","What should you do if a tire suddenly blows out while driving?",["Brake hard immediately","Grip the steering wheel firmly, ease off the accelerator, and slow gradually","Turn sharply to the shoulder","Accelerate to stabilize the vehicle"],1,"Keep control, avoid sudden steering or braking, and slow gradually before moving to a safe place."],
+["Vehicle safety","If the brake pedal suddenly feels ineffective, you should:",["Switch off the engine immediately while moving","Try controlled braking, downshift if appropriate, and move to a safe area","Accelerate to reach a repair shop","Jump out of the vehicle"],1,"Stay calm, attempt controlled stopping measures, use a safe escape path, and seek assistance. Never jump from a moving vehicle."],
+["Laws and responsibility","What is the minimum age for a Filipino citizen to apply for a Student-Driver's Permit?",["15 years old","16 years old","17 years old","18 years old"],1,"LTO requirements state that Filipino citizens may apply for a student permit at 16 years old or above."],
+["Laws and responsibility","How long is a Philippine Student-Driver's Permit valid from its date of issuance?",["Six months","One year","Two years","Five years"],1,"The Student-Driver's Permit is valid for one year from issuance, subject to LTO rules."],
+["Laws and responsibility","A student driver may operate a motor vehicle only when:",["Driving alone on quiet roads","Accompanied by a duly licensed driver with the appropriate license code for the vehicle","A friend who knows driving is present","A passenger over 18 is present"],1,"A student driver must be accompanied by a duly licensed driver with the appropriate license code for the vehicle being operated."],
+["Laws and responsibility","What course must an applicant complete before being issued a Student-Driver's Permit?",["A 5-hour practical course","A 15-hour Theoretical Driving Course","A 1-hour online seminar only","A motorcycle repair course"],1,"LTO requires completion of the 15-hour Theoretical Driving Course for a new student permit."],
+["Laws and responsibility","What is the legal effect of driving under the influence of alcohol or dangerous drugs?",["It is allowed on short trips","It is prohibited and can result in penalties","It is allowed if driving slowly","It is allowed if no passengers are present"],1,"RA 10586 prohibits driving under the influence of alcohol, dangerous drugs, or similar substances and provides penalties."],
+["Laws and responsibility","Using a mobile phone to text while driving is:",["Safe at low speed","Prohibited, subject to legal exceptions","Allowed in slow traffic","Allowed if held below the steering wheel"],1,"RA 10913 prohibits texting and other covered distracted-driving uses while driving, subject to specified exceptions."],
+["Laws and responsibility","What is the purpose of the Child Safety in Motor Vehicles Act (RA 11229)?",["To regulate vehicle colors","To protect children through appropriate child restraint systems in covered vehicles","To require children to sit in front","To regulate motorcycle fuel"],1,"RA 11229 requires appropriate child restraint systems for children in covered motor vehicles, subject to the law's provisions."],
+["Motorcycle safety","What protective headgear must motorcycle drivers and back riders wear?",["A bicycle cap","A standard protective motorcycle helmet that complies with regulations","Any hat","A construction hard hat"],1,"RA 10054 requires motorcycle drivers and back riders to wear standard protective motorcycle helmets."],
+["Motorcycle safety","When riding a motorcycle on a wet road, you should:",["Brake and turn sharply","Reduce speed, increase following distance, and make smooth inputs","Ride on painted lane markings","Follow the vehicle ahead closely"],1,"Wet surfaces reduce tire grip. Smooth control and extra distance help reduce skidding risk."],
+["Emergencies","If your vehicle breaks down on the road, you should:",["Leave it in a traffic lane without warning","Move it to a safe place if possible, use hazard lights, and warn approaching traffic","Stand behind it in the lane","Turn off all lights at night"],1,"Protect yourself and other road users. Move out of traffic if possible and make the stopped vehicle visible."],
+["Emergencies","If you are involved in a road crash, your first priority should be to:",["Argue about who is at fault","Stop safely, check for injuries, and call for emergency assistance when needed","Leave immediately","Move injured people without assessing danger in every case"],1,"Secure the scene as safely as possible, check for injuries, and contact emergency services. Do not create further danger."],
+["Road courtesy","What should you do when approaching a road work zone?",["Maintain speed because workers expect it","Slow down, obey temporary signs, and watch for workers","Ignore cones if no workers are visible","Overtake through the closed lane"],1,"Road work zones have changing hazards. Follow temporary signs, flaggers, and lane restrictions."],
+["Road courtesy","When should you use your horn?",["To express anger","When reasonably necessary to warn others of danger","Continuously in traffic","To force pedestrians to move faster"],1,"Use the horn sparingly as a warning when necessary, not to express frustration or pressure others."]
+];
+
+let questions=[], answers=[], current=0, seconds=50*60, timerId=null, submitted=false, lastResult=null;
+const $=id=>document.getElementById(id);
+const shuffle=a=>{let x=[...a];for(let i=x.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[x[i],x[j]]=[x[j],x[i]]}return x};
+const STORE='ltoStudentPermitPracticeHistory_v1';
+function getHistory(){try{return JSON.parse(localStorage.getItem(STORE)||'[]')}catch(e){return []}}
+function saveHistory(h){localStorage.setItem(STORE,JSON.stringify(h))}
+function show(id){['home','quiz','result','review','history'].forEach(x=>$(x).classList.toggle('hidden',x!==id))}
+function refreshHome(){let h=getHistory();$('attempts').textContent=h.length;$('bestScore').textContent=h.length?Math.max(...h.map(x=>x.score))+'/50':'—'}
+function startQuiz(){
+ clearInterval(timerId); questions=shuffle(BANK).map(q=>{let opts=q[2].map((label,i)=>({label,correct:i===q[3]}));return {topic:q[0],text:q[1],options:shuffle(opts),explanation:q[4]};});
+ answers=Array(questions.length).fill(null);current=0;seconds=50*60;submitted=false;lastResult=null;show('quiz');render();updateTimer();
+ timerId=setInterval(()=>{seconds--;updateTimer();if(seconds<=0)submitQuiz(true)},1000);
+}
+function updateTimer(){let m=Math.floor(seconds/60),s=seconds%60;$('timer').textContent=`${m}:${String(s).padStart(2,'0')}`;if(seconds<=300)$('timer').style.background='#fef3f2'}
+function render(){
+ let q=questions[current];$('qCounter').textContent=`Question ${current+1} of ${questions.length}`;$('progressBar').style.width=((current+1)/questions.length*100)+'%';$('topic').textContent=q.topic;$('questionText').textContent=q.text;
+ $('options').innerHTML='';q.options.forEach((o,i)=>{let lab=document.createElement('label');lab.className='option'+(answers[current]===i?' selected':'');lab.innerHTML=`<input type="radio" name="answer" value="${i}" ${answers[current]===i?'checked':''}><span><b>${'ABCD'[i]}.</b> ${escapeHTML(o.label)}</span>`;lab.addEventListener('click',()=>{answers[current]=i;render()});$('options').appendChild(lab)});
+ $('feedback').classList.add('hidden');$('prevBtn').disabled=current===0;$('nextBtn').classList.toggle('hidden',current===questions.length-1);$('finishBtn').classList.toggle('hidden',current!==questions.length-1);
+}
+function escapeHTML(s){return s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function checkAnswer(){let a=answers[current],q=questions[current];if(a===null){$('feedback').textContent='Choose an answer first.';$('feedback').classList.remove('hidden');return}let ok=q.options[a].correct;$('feedback').innerHTML=`<b>${ok?'Good choice.':'Not quite.'}</b> ${escapeHTML(q.explanation)}`;$('feedback').classList.remove('hidden')}
+function submitQuiz(auto=false){if(submitted)return;submitted=true;clearInterval(timerId);let correct=0;questions.forEach((q,i)=>{if(answers[i]!==null&&q.options[answers[i]].correct)correct++});let result={date:new Date().toISOString(),score:correct,total:questions.length,percent:Math.round(correct/questions.length*100),passed:correct>=40};let h=getHistory();h.unshift(result);saveHistory(h.slice(0,50));lastResult=result;
+ $('scoreText').textContent=`${correct} / ${questions.length}`;$('scoreText').className='result '+(correct>=40?'good':'bad');$('resultMessage').textContent=(auto?'Time is up. ':'')+(correct>=40?'Practice pass mark reached. Keep reviewing to strengthen your knowledge.':'Practice pass mark not reached. Review the explanations and try another randomized quiz.');$('correctCount').textContent=correct;$('wrongCount').textContent=questions.length-correct;$('percent').textContent=result.percent+'%';show('result');refreshHome()}
+function showReview(){let out='';questions.forEach((q,i)=>{let selected=answers[i],correct=q.options.findIndex(o=>o.correct);out+=`<div class="review-q"><b>${i+1}. ${escapeHTML(q.text)}</b><p class="${selected===correct?'good':'bad'}">Your answer: ${selected===null?'Not answered':escapeHTML(q.options[selected].label)}</p><p class="good">Correct answer: ${escapeHTML(q.options[correct].label)}</p><p class="muted">${escapeHTML(q.explanation)}</p></div>`});$('reviewList').innerHTML=out;show('review')}
+function showHistory(){let h=getHistory();$('historyList').innerHTML=h.length?h.map((x,i)=>`<div class="history-item"><span>${new Date(x.date).toLocaleString()}</span><b>${x.score}/${x.total} (${x.percent}%) ${x.passed?'PASS':'REVIEW'}</b></div>`).join(''):'<p class="muted">No saved attempts yet.</p>';show('history')}
+$('startBtn').onclick=startQuiz;$('againBtn').onclick=startQuiz;$('nextBtn').onclick=()=>{if(current<49){current++;render()}};$('prevBtn').onclick=()=>{if(current>0){current--;render()}};$('checkBtn').onclick=checkAnswer;$('finishBtn').onclick=()=>submitQuiz(false);$('reviewBtn').onclick=showReview;$('backResultBtn').onclick=()=>show('result');$('homeBtn').onclick=()=>{show('home');refreshHome()};$('historyBtn').onclick=showHistory;$('closeHistoryBtn').onclick=()=>{show('home');refreshHome()};$('clearHistoryBtn').onclick=()=>{if(confirm('Delete all saved quiz scores from this browser?')){saveHistory([]);showHistory();refreshHome()}};
+refreshHome();
+</script>
+</body>
+</html>
